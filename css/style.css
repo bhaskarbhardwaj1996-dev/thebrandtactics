@@ -93,6 +93,22 @@ h1, h2, h3, h4 {
 .section-head { max-width: 700px; margin-bottom: 56px; }
 .section-head h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15; }
 
+.section-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.section-head-row .section-head { margin-bottom: 0; }
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-pdf svg { flex-shrink: 0; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
