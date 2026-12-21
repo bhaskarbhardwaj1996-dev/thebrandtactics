@@ -410,7 +410,7 @@ results: {
         url: "https://litadzmedia.in/",
         sector: "AdTech & Performance Media",
         platform: "Enterprise B2B Web Platform",
-        image: "assets/web/litadzmedia.jpg",
+        image: "assets/web/litadzmedia.png",
         accent: "#1E293B",
         summary: "Full-stack corporate web platform for a global performance, affiliate, and programmatic media company operating across India and the United States.",
         highlights: [
@@ -428,7 +428,7 @@ results: {
         url: "https://aashrayhomes.net/",
         sector: "Real Estate & Construction",
         platform: "Custom WordPress Engineering",
-        image: "assets/web/aashrayhomes.jpg",
+        image: "assets/web/aashrayhomes.png",
         accent: "#292524",
         summary: "High-speed real estate showcase and lead-capture platform for a legacy South Kolkata developer with 17+ delivered landmarks and active residential launches.",
         highlights: [
@@ -446,7 +446,7 @@ results: {
         url: "https://canecreme.co/",
         sector: "D2C Food & Gifting",
         platform: "Custom Shopify Storefront",
-        image: "assets/web/canecreme.jpg",
+        image: "assets/web/canecreme.png",
         accent: "#143D2B",
         summary: "Conversion-engineered D2C storefront for a raw-cane-sugar snacking and festive gifting brand shipping Pan-India with Razorpay checkout.",
         highlights: [
