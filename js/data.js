@@ -410,7 +410,7 @@ results: {
         url: "https://litadzmedia.in/",
         sector: "AdTech & Performance Media",
         platform: "Enterprise B2B Web Platform",
-        image: "assets/web/litadzmedia.png",
+        image: "assets/web/litadzmedia.jpg",
         accent: "#1E293B",
         summary: "Full-stack corporate web platform for a global performance, affiliate, and programmatic media company operating across India and the United States.",
         highlights: [

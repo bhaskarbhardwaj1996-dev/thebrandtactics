@@ -1757,14 +1757,16 @@ body {
 
 .web-browser-viewport {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #0B0B0D !important;
   border-bottom: 1px solid var(--hairline);
 }
+
 .web-browser-viewport::before {
   content: "";
   position: absolute;
@@ -1780,9 +1782,13 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center top;
   z-index: 2;
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+.web-stage:hover .web-browser-viewport img {
+  transform: scale(1.015);
 }
 .web-viewport-fallback {
   position: relative;
@@ -1881,4 +1887,130 @@ body {
   .web-browser-dots { display: none; }
   .web-dossier { padding: 20px 18px 22px; }
   .web-build-cta { width: 100%; }
+}
+/* ==========================================================================
+   Signature Motion, Marquee, Spotlight & Mobile Snap Sliders
+   ========================================================================== */
+
+/* 1. Top Scroll Progress Hairline */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--amber);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* 2. Continuous Editorial Running Marquee */
+.marquee-band {
+  background: var(--obsidian);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  padding: 15px 0;
+  overflow: hidden;
+  user-select: none;
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: tbtMarquee 34s linear infinite;
+  will-change: transform;
+}
+.marquee-band:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E7E5E4;
+  white-space: nowrap;
+}
+.marquee-track i {
+  font-style: normal;
+  color: var(--amber-light);
+  font-size: 14px;
+}
+@keyframes tbtMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 3. Precision Pointer Spotlight on Dark Engineering & Telemetry Cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, -200px) var(--my, -200px), rgba(242,100,73,0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.spotlight-card:hover::after { opacity: 1; }
+
+/* 4. Mobile Touch Snap Sliders (< 760px) */
+.mobile-slider-meta { display: none; }
+
+@media (max-width: 760px) {
+  .case-studies-grid,
+  .industries-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4px;
+    gap: 16px;
+    padding: 4px 2px 14px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .case-studies-grid::-webkit-scrollbar,
+  .industries-grid::-webkit-scrollbar { display: none; }
+
+  .case-studies-grid .case-card,
+  .industries-grid .industry-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .mobile-slider-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .slider-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(20,20,19,0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .slider-fill {
+    display: block;
+    height: 100%;
+    width: 18%;
+    background: var(--amber);
+    border-radius: 999px;
+    transition: width .2s ease;
+  }
+  .slider-count {
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 46px;
+    text-align: right;
+  }
 }

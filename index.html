@@ -112,6 +112,7 @@
       </button>
     </div>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
 
 <!-- Mobile Drawer -->
@@ -166,6 +167,28 @@
       </div>
     </div>
   </section>
+
+<!-- ===================== EDITORIAL RUNNING MARQUEE ===================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Performance Google Ads</span><i>&bull;</i>
+      <span>Enterprise Web Engineering</span><i>&bull;</i>
+      <span>Technical SEO</span><i>&bull;</i>
+      <span>Custom Shopify &amp; WordPress</span><i>&bull;</i>
+      <span>Conversion-First UX</span><i>&bull;</i>
+      <span>Full-Funnel Brand Strategy</span><i>&bull;</i>
+      <span>Next.js Platforms</span><i>&bull;</i>
+      <span>Global D2C Growth</span><i>&bull;</i>
+      <span>Performance Google Ads</span><i>&bull;</i>
+      <span>Enterprise Web Engineering</span><i>&bull;</i>
+      <span>Technical SEO</span><i>&bull;</i>
+      <span>Custom Shopify &amp; WordPress</span><i>&bull;</i>
+      <span>Conversion-First UX</span><i>&bull;</i>
+      <span>Full-Funnel Brand Strategy</span><i>&bull;</i>
+      <span>Next.js Platforms</span><i>&bull;</i>
+      <span>Global D2C Growth</span><i>&bull;</i>
+    </div>
+  </div>
 
   <!-- ===================== CORE VALUE PILLARS ===================== -->
   <section class="section section-light" id="pillars">
@@ -281,7 +304,12 @@
 
       <div class="filter-pills reveal" id="filterPills" role="tablist" aria-label="Filter case studies"></div>
 
-      <div class="case-studies-grid" id="caseStudiesGrid"></div>
+    <div class="case-studies-grid" id="caseStudiesGrid"></div>
+      <div class="mobile-slider-meta" id="caseSliderMeta" aria-hidden="true">
+        <span class="slider-hint">Swipe to explore &rarr;</span>
+        <div class="slider-track"><span class="slider-fill"></span></div>
+        <span class="slider-count">01 / 06</span>
+      </div>
 
       <div class="creative-lab reveal" id="creativeLab">
         <h3 class="creative-lab-title">Creative &amp; Editorial Lab</h3>
@@ -297,7 +325,12 @@
         <p class="kicker">INDUSTRIES WE SERVE</p>
         <h2>Vertical fluency built across years of category-specific execution.</h2>
       </div>
-      <div class="industries-grid" id="industriesGrid"></div>
+    <div class="industries-grid" id="industriesGrid"></div>
+      <div class="mobile-slider-meta mobile-slider-meta-light" id="indSliderMeta" aria-hidden="true">
+        <span class="slider-hint">Swipe to explore &rarr;</span>
+        <div class="slider-track"><span class="slider-fill"></span></div>
+        <span class="slider-count">01 / 06</span>
+      </div>
     </div>
   </section>
 
@@ -458,6 +491,9 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>

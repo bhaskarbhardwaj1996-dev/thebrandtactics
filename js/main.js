@@ -20,6 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initCounters();
   initReveal();
+  initAdvancedMotion();
+  initSpotlightCards();
+  initMobileSliders();
 });
 
 function initLucide() {
@@ -69,13 +72,15 @@ function initMobileDrawer() {
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     btn.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+    if (window.__lenis) window.__lenis.stop();
   };
   const close = () => {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (window.__lenis) window.__lenis.start();
   };
 
   btn.addEventListener('click', () => {
@@ -315,6 +320,8 @@ function initResultsDashboard() {
         ${renderSparkline(card.spark)}
       </div>
     `).join('');
+    animateSparklines();
+    attachSpotlights();
   }
 
   function setMode(mode) {
@@ -355,7 +362,7 @@ function renderSparkline(points) {
         </linearGradient>
       </defs>
       <path d="${areaPath}" fill="url(#${uid})" stroke="none"/>
-      <path d="${path}" fill="none" stroke="#D9381E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="spark-line-path" d="${path}" fill="none" stroke="#D9381E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   `;
 }
@@ -435,6 +442,7 @@ function initCaseModal() {
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (window.__lenis) window.__lenis.start();
   }
 
   closeBtn.addEventListener('click', close);
@@ -492,6 +500,7 @@ function openCaseModal(id) {
   overlay.classList.add('is-open');
   overlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  if (window.__lenis) window.__lenis.stop();
 
   const ctaBtn = document.getElementById('modalCtaBtn');
   ctaBtn.addEventListener('click', () => {
@@ -783,6 +792,167 @@ function initReveal() {
     });
   }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
+}
+
+/* ---------------------------------------------------------------------------
+   Advanced Motion (Lenis Smooth Scroll + GSAP Choreography)
+--------------------------------------------------------------------------- */
+function initAdvancedMotion() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progressBar = document.getElementById('scrollProgress');
+
+  // Top hairline scroll progress (works with or without GSAP)
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+    progressBar.style.transform = `scaleX(${pct})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if (reduced) return;
+
+  // 1. Lenis Inertial Smooth Scroll (desktop/pointer devices)
+  if (window.Lenis && window.innerWidth >= 768) {
+    const lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    window.__lenis = lenis;
+
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on('scroll', window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    // Route internal anchor clicks cleanly through Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        lenis.scrollTo(target, { offset: -76 });
+      });
+    });
+  }
+
+  // 2. GSAP Signature Choreography (Distinct per section)
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const gsap = window.gsap;
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  // Hero masked editorial entrance
+  gsap.fromTo('.hero-title',
+    { clipPath: 'inset(0 0 100% 0)', y: 24, opacity: 0 },
+    { clipPath: 'inset(0 0 0% 0)', y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.1 }
+  );
+
+  // Subtle architectural grid parallax in Hero
+  gsap.to('.hero-grid-bg', {
+    y: 70,
+    ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  // Staggered architectural pillars reveal
+  gsap.from('.pillar-card', {
+    y: 26,
+    opacity: 0,
+    duration: 0.65,
+    stagger: 0.09,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.pillars-grid', start: 'top 82%', once: true }
+  });
+
+  // Process steps slide-in from right
+  gsap.from('.process-step', {
+    x: 24,
+    opacity: 0,
+    duration: 0.6,
+    stagger: 0.1,
+    ease: 'power2.out',
+    scrollTrigger: { trigger: '.process-list', start: 'top 82%', once: true }
+  });
+
+  // Draw sparklines when Results enters viewport
+  window.ScrollTrigger.create({
+    trigger: '#results',
+    start: 'top 78%',
+    once: true,
+    onEnter: animateSparklines
+  });
+}
+
+function animateSparklines() {
+  if (!window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.spark-line-path').forEach((path, i) => {
+    const len = path.getTotalLength ? path.getTotalLength() : 320;
+    window.gsap.fromTo(path,
+      { strokeDasharray: len, strokeDashoffset: len },
+      { strokeDashoffset: 0, duration: 1.05, delay: i * 0.08, ease: 'power2.out' }
+    );
+  });
+}
+
+/* ---------------------------------------------------------------------------
+   Precision Pointer Spotlight (Dark Cards Only, Desktop Only)
+--------------------------------------------------------------------------- */
+function attachSpotlights() {
+  if (window.matchMedia('(hover: none)').matches) return;
+  document.querySelectorAll('.result-card, .web-sel-btn, .web-archive-cta').forEach(card => {
+    if (card.dataset.spotlightBound) return;
+    card.dataset.spotlightBound = '1';
+    card.classList.add('spotlight-card');
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
+function initSpotlightCards() {
+  attachSpotlights();
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile Snap Slider Progress Indicators
+--------------------------------------------------------------------------- */
+function initMobileSliders() {
+  const bindSlider = (trackId, metaId) => {
+    const track = document.getElementById(trackId);
+    const meta = document.getElementById(metaId);
+    if (!track || !meta) return;
+
+    const fill = meta.querySelector('.slider-fill');
+    const count = meta.querySelector('.slider-count');
+
+    const update = () => {
+      const total = track.children.length || 1;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(track.scrollLeft / maxScroll, 0), 1) : 0;
+      const current = Math.min(total, Math.round(ratio * (total - 1)) + 1);
+      if (fill) fill.style.width = `${Math.max(18, Math.round((current / total) * 100))}%`;
+      if (count) count.textContent = `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    };
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    const mo = new MutationObserver(update);
+    mo.observe(track, { childList: true });
+    update();
+  };
+
+  bindSlider('caseStudiesGrid', 'caseSliderMeta');
+  bindSlider('industriesGrid', 'indSliderMeta');
 }
 
 /* ---------------------------------------------------------------------------
