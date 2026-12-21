@@ -229,7 +229,7 @@ results: {
     {
       id: "noorvyaa",
       name: "Noorvyaa",
-      image: "assets/cases/noorvyaa.jpg", primaryService: "Social Media",
+      image: "assets/cases/noorvyaa.png", primaryService: "Social Media",
       handle: "@noorvyaa",
       site: "noorvyaa.com",
       category: "Luxury & Jewellery",
@@ -248,7 +248,7 @@ results: {
     {
       id: "cane-creme",
       name: "Cane Creme",
-      image: "assets/cases/cane-creme.jpg", primaryService: "Full-Funnel Growth",
+      image: "assets/cases/cane-creme.png", primaryService: "Full-Funnel Growth",
       handle: "@canecreme",
       site: "canecreme.co",
       category: "F&B & D2C",
@@ -267,7 +267,7 @@ results: {
     {
       id: "chahana",
       name: "Chahana Jewel Co",
-      image: "assets/cases/chahana.jpg", primaryService: "Social Media",
+      image: "assets/cases/chahana.png", primaryService: "Social Media",
       handle: "@chahanajewelco",
       site: "chahanajewelco.com",
       category: "Luxury & Jewellery",
@@ -286,7 +286,7 @@ results: {
     {
       id: "karmanya",
       name: "Karmanya Ayurveda",
-      image: "assets/cases/karmanya.jpg", primaryService: "Branding & Web",
+      image: "assets/cases/karmanya.png", primaryService: "Branding & Web",
       handle: "@karmanyaayurveda",
       site: "karmanyaayurveda.com",
       category: "Healthcare",
@@ -410,7 +410,7 @@ results: {
         url: "https://litadzmedia.in/",
         sector: "AdTech & Performance Media",
         platform: "Enterprise B2B Web Platform",
-        image: "assets/web/litadzmedia.jpg",
+        image: "assets/web/litadzmedia.png",
         accent: "#1E293B",
         summary: "Full-stack corporate web platform for a global performance, affiliate, and programmatic media company operating across India and the United States.",
         highlights: [
