@@ -385,7 +385,7 @@ function initCaseStudies() {
       : SITE_DATA.caseStudies.filter(c => c.category === filter);
 
     gridEl.innerHTML = items.map(c => `
-      <button class="case-card" data-id="${escapeHtml(c.id)}" aria-haspopup="dialog">
+      <article class="case-card" role="button" tabindex="0" data-id="${escapeHtml(c.id)}" aria-haspopup="dialog">
         <div class="case-visual" style="background: linear-gradient(135deg, ${c.palette[0]}, #09090B);">
           ${c.image ? `<img class="case-visual-img" src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)} campaign showcase" loading="lazy" onerror="this.remove()">` : ''}
           <span class="case-visual-cat">${escapeHtml(c.category)}</span>
@@ -403,9 +403,9 @@ function initCaseStudies() {
           </div>
           <div class="case-cta-row">View case study <span class="case-cta-arrow">&rarr;</span></div>
         </div>
-      </button>
+      </article>
     `).join('');
-  }
+    }
 
   pillsEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-pill');
@@ -423,6 +423,14 @@ function initCaseStudies() {
     openCaseModal(card.dataset.id);
   });
 
+  gridEl.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.case-card');
+    if (!card) return;
+    e.preventDefault();
+    openCaseModal(card.dataset.id);
+  });
+  
   labGrid.innerHTML = SITE_DATA.creativeLab.map(item => `
     <div class="lab-card">
       <h4>${escapeHtml(item.title)}</h4>
