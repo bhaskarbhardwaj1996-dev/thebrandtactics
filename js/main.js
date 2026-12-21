@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileDrawer();
   initPillars();
   initServicesExplorer();
+  initWebEngineering();
   initResultsDashboard();
   initCaseStudies();
   initIndustries();
@@ -171,6 +172,117 @@ function initServicesExplorer() {
     tabs[nextIndex].focus();
     activate(tabs[nextIndex].dataset.key);
   });
+}
+
+/* ---------------------------------------------------------------------------
+   Enterprise Web Engineering Showcase
+--------------------------------------------------------------------------- */
+function initWebEngineering() {
+  const standardsEl = document.getElementById('webStandardsBar');
+  const selectorEl = document.getElementById('webProjectSelector');
+  const stageEl = document.getElementById('webProjectStage');
+  const topCta = document.getElementById('webEngTopCta');
+
+  if (!standardsEl || !selectorEl || !stageEl || !SITE_DATA.webEngineering) return;
+
+  const { standards, projects } = SITE_DATA.webEngineering;
+
+  standardsEl.innerHTML = standards.map(s => `
+    <div class="web-standard-item">
+      <span class="web-standard-code">${escapeHtml(s.code)}</span>
+      <div>
+        <strong>${escapeHtml(s.label)}</strong>
+        <span>${escapeHtml(s.detail)}</span>
+      </div>
+    </div>
+  `).join('');
+
+  selectorEl.innerHTML = projects.map((p, i) => `
+    <button type="button"
+      class="web-sel-btn${i === 0 ? ' is-active' : ''}"
+      role="tab"
+      id="web-tab-${escapeHtml(p.id)}"
+      aria-selected="${i === 0}"
+      data-id="${escapeHtml(p.id)}">
+      <div class="web-sel-top">
+        <span class="web-sel-index">${escapeHtml(p.index)} / ${escapeHtml(p.sector)}</span>
+        <span class="web-live-pill"><span class="web-live-dot" aria-hidden="true"></span>LIVE</span>
+      </div>
+      <h3>${escapeHtml(p.name)}</h3>
+      <span class="web-sel-domain">${escapeHtml(p.domain)} &middot; ${escapeHtml(p.platform)}</span>
+    </button>
+  `).join('');
+
+  function renderStage(project) {
+    stageEl.innerHTML = `
+      <div class="web-browser-frame">
+        <div class="web-browser-bar">
+          <div class="web-browser-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="web-browser-url">https://${escapeHtml(project.domain)}</div>
+          <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="web-visit-link">
+            Visit Live Site &nearr;
+          </a>
+        </div>
+        <div class="web-browser-viewport" style="background: linear-gradient(135deg, ${project.accent}, #09090B);">
+          <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.name)} live website preview" loading="lazy" onerror="this.remove()">
+          <div class="web-viewport-fallback">
+            <span class="web-fallback-badge">${escapeHtml(project.platform)}</span>
+            <span class="web-fallback-domain">${escapeHtml(project.domain)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="web-dossier">
+        <div class="web-dossier-main">
+          <p class="web-dossier-summary">${escapeHtml(project.summary)}</p>
+          <p class="web-dossier-label">WHAT WE ENGINEERED</p>
+          <ul class="web-dossier-list">
+            ${project.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="web-dossier-footer">
+          <div class="web-stack-chips">
+            ${project.stack.map(t => `<span class="web-stack-chip">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm web-build-cta">Request a Similar Build &rarr;</a>
+        </div>
+      </div>
+    `;
+
+    const buildCta = stageEl.querySelector('.web-build-cta');
+    if (buildCta) {
+      buildCta.addEventListener('click', () => {
+        if (window.__preselectService) window.__preselectService('Branding & Web');
+      });
+    }
+  }
+
+  function activate(id) {
+    const project = projects.find(p => p.id === id) || projects[0];
+    selectorEl.querySelectorAll('.web-sel-btn').forEach(btn => {
+      const isAct = btn.dataset.id === project.id;
+      btn.classList.toggle('is-active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    renderStage(project);
+  }
+
+  selectorEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.web-sel-btn');
+    if (!btn) return;
+    activate(btn.dataset.id);
+  });
+
+  if (topCta) {
+    topCta.addEventListener('click', () => {
+      if (window.__preselectService) window.__preselectService('Branding & Web');
+    });
+  }
+
+  activate(projects[0].id);
 }
 
 /* ---------------------------------------------------------------------------

@@ -394,6 +394,71 @@ results: {
     { index: "04", title: "Compounding Optimization", desc: "Weekly data reviews and iterative testing that compound ROAS and brand equity month over month." }
   ],
 
+  webEngineering: {
+    standards: [
+      { code: "01", label: "Core Web Vitals", detail: "Clean code, WebP assets & fast LCP" },
+      { code: "02", label: "Custom Architecture", detail: "Next.js, Custom WordPress & Shopify" },
+      { code: "03", label: "Conversion Systems", detail: "Gated funnels, dynamic carts & CRM routing" },
+      { code: "04", label: "Global Ready", detail: "SEO schema, WCAG AA & mobile-first UX" }
+    ],
+    projects: [
+      {
+        id: "litadzmedia",
+        index: "01",
+        name: "Litadzmedia",
+        domain: "litadzmedia.in",
+        url: "https://litadzmedia.in/",
+        sector: "AdTech & Performance Media",
+        platform: "Enterprise B2B Web Platform",
+        image: "assets/web/litadzmedia.jpg",
+        accent: "#1E293B",
+        summary: "Full-stack corporate web platform for a global performance, affiliate, and programmatic media company operating across India and the United States.",
+        highlights: [
+          "Structured 6-vertical service architecture with programmatic DSP/SSP infrastructure storytelling",
+          "Dedicated product showcases for proprietary coupon platforms (Couponznation & Couponzinsider)",
+          "Interactive service launcher, telemetry counters, and B2B strategy-call conversion flow"
+        ],
+        stack: ["Custom Web Architecture", "B2B Conversion UX", "Interactive Telemetry", "Technical SEO"]
+      },
+      {
+        id: "aashrayhomes",
+        index: "02",
+        name: "Aashray Homes",
+        domain: "aashrayhomes.net",
+        url: "https://aashrayhomes.net/",
+        sector: "Real Estate & Construction",
+        platform: "Custom WordPress Engineering",
+        image: "assets/web/aashrayhomes.jpg",
+        accent: "#292524",
+        summary: "High-speed real estate showcase and lead-capture platform for a legacy South Kolkata developer with 17+ delivered landmarks and active residential launches.",
+        highlights: [
+          "Gated PDF brochure unlock flow (Aashray Glory) and priority pre-launch registration (Aashray Aroma)",
+          "Project-aware callback & site-visit forms paired with direct Call and WhatsApp lead routing",
+          "Engineered for mobile ad traffic with fast asset loading and structured 17-project portfolio index"
+        ],
+        stack: ["Custom WordPress", "Gated PDF Funnel", "WhatsApp Lead Routing", "Mobile-First UX"]
+      },
+      {
+        id: "canecreme",
+        index: "03",
+        name: "Cane Creme",
+        domain: "canecreme.co",
+        url: "https://canecreme.co/",
+        sector: "D2C Food & Gifting",
+        platform: "Custom Shopify Storefront",
+        image: "assets/web/canecreme.jpg",
+        accent: "#143D2B",
+        summary: "Conversion-engineered D2C storefront for a raw-cane-sugar snacking and festive gifting brand shipping Pan-India with Razorpay checkout.",
+        highlights: [
+          "Slide-out cart drawer with dynamic free-shipping threshold bar (₹1,999+) and one-tap CREME30 promo copy",
+          "Instant predictive product search, craving-based discovery filters, and first-order coupon capture",
+          "Mobile-first merchandising built for high-AOV festive and corporate gift hampers"
+        ],
+        stack: ["Custom Shopify", "Predictive Search", "Conversion Cart Drawer", "Razorpay D2C"]
+      }
+    ]
+  },
+
   serviceInterestOptions: ["Paid Ads", "SEO", "Social Media", "Branding & Web", "Full-Funnel Growth"],
   budgetOptions: ["< $2K / ₹1.5L", "$2K–$5K", "$5K–$15K", "$15K+"]
 };
