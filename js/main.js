@@ -350,12 +350,12 @@ function renderSparkline(points) {
     <svg class="result-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.35"/>
-          <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#D9381E" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#D9381E" stop-opacity="0"/>
         </linearGradient>
       </defs>
       <path d="${areaPath}" fill="url(#${uid})" stroke="none"/>
-      <path d="${path}" fill="none" stroke="#E5A93C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${path}" fill="none" stroke="#D9381E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   `;
 }
